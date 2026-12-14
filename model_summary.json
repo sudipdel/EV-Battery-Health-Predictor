@@ -1,0 +1,147 @@
+{
+    "project": "EV Battery Health Predictor",
+    "dataset": "NASA Li-ion Battery Aging Dataset",
+    "batteries": {
+        "training": [
+            "B0005",
+            "B0006",
+            "B0007"
+        ],
+        "test": [
+            "B0018"
+        ]
+    },
+    "target": "health_status",
+    "health_classes": {
+        "Healthy": "SoH >= 90%",
+        "Degrading": "75% <= SoH < 90%",
+        "Critical": "SoH < 75%"
+    },
+    "features": [
+        "sample_count",
+        "voltage_min",
+        "voltage_mean",
+        "voltage_max",
+        "voltage_std",
+        "current_min",
+        "current_mean",
+        "current_max",
+        "current_std",
+        "temperature_min",
+        "temperature_mean",
+        "temperature_max",
+        "temperature_rise",
+        "discharge_duration_s",
+        "energy_delivered_wh"
+    ],
+    "model": {
+        "algorithm": "Random Forest Classifier",
+        "n_estimators": 100,
+        "max_depth": 4,
+        "min_samples_leaf": 8,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "random_state": 65
+    },
+    "evaluation": {
+        "training_accuracy": 0.9849624060150376,
+        "held_out_test_accuracy": 0.9807692307692307,
+        "training_test_accuracy_gap": 0.004193175245806868,
+        "balanced_accuracy": 0.9888888888888889,
+        "macro_precision": 0.9803921568627452,
+        "macro_recall": 0.9888888888888889,
+        "macro_f1": 0.9842492723848656
+    },
+    "confusion_matrix": {
+        "labels": [
+            "Healthy",
+            "Degrading",
+            "Critical"
+        ],
+        "matrix": [
+            [
+                12,
+                0,
+                0
+            ],
+            [
+                0,
+                58,
+                2
+            ],
+            [
+                0,
+                0,
+                32
+            ]
+        ]
+    },
+    "classification_report": {
+        "Healthy": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+        },
+        "Degrading": {
+            "precision": 1.0,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9830508474576272,
+            "support": 60.0
+        },
+        "Critical": {
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "f1-score": 0.9696969696969697,
+            "support": 32.0
+        },
+        "accuracy": 0.9807692307692307,
+        "macro avg": {
+            "precision": 0.9803921568627452,
+            "recall": 0.9888888888888889,
+            "f1-score": 0.9842492723848656,
+            "support": 104.0
+        },
+        "weighted avg": {
+            "precision": 0.9819004524886878,
+            "recall": 0.9807692307692307,
+            "f1-score": 0.9808976334400064,
+            "support": 104.0
+        }
+    },
+    "leave_one_battery_out_validation": {
+        "mean_test_accuracy": 0.9676833292294528,
+        "std_test_accuracy": 0.01688942560591201,
+        "mean_training_test_gap": 0.023301469378742917,
+        "results": [
+            {
+                "Test Battery": "B0005",
+                "Training Accuracy": 0.9921052631578947,
+                "Test Accuracy": 0.983739837398374,
+                "Accuracy Gap": 0.008365425759520706,
+                "Test Samples": 123
+            },
+            {
+                "Test Battery": "B0006",
+                "Training Accuracy": 0.9898477157360406,
+                "Test Accuracy": 0.9541284403669725,
+                "Accuracy Gap": 0.03571927536906805,
+                "Test Samples": 109
+            },
+            {
+                "Test Battery": "B0007",
+                "Training Accuracy": 0.9970238095238095,
+                "Test Accuracy": 0.9520958083832335,
+                "Accuracy Gap": 0.044928001140576046,
+                "Test Samples": 167
+            },
+            {
+                "Test Battery": "B0018",
+                "Training Accuracy": 0.9849624060150376,
+                "Test Accuracy": 0.9807692307692307,
+                "Accuracy Gap": 0.004193175245806868,
+                "Test Samples": 104
+            }
+        ]
+    }
+}
